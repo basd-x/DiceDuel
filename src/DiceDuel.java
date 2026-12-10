@@ -12,21 +12,25 @@ public class DiceDuel {
     static final String DARK_RED = "\u001B[38;5;124m"; //dark red for defeat message
     static final String ORANGE = "\u001B[38;5;208m"; //orange for miss
 
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) throws Exception {
 
         Scanner scanner = new Scanner(System.in);
         Random random = new Random();
         int playerHP = 75;
         int goblinHP = 50;
 
+        typePrint("Enter your name: ");
+        clearInput();
+        String playerName = scanner.nextLine();
+
         while (playerHP > 0 && goblinHP > 0) { //while hp is more than 0
 
             clearScreen();
 
             System.out.println();
-            typePrint("Your HP: " + PINK + playerHP + RESET);
+            typePrint(playerName + "'s HP: " + PINK + playerHP + RESET);
             Thread.sleep(100);
-            typePrint("Goblin HP: " + CAMO_GREEN + goblinHP + RESET);
+            typePrint("Goblin's HP: " + CAMO_GREEN + goblinHP + RESET);
 
             Thread.sleep(400);
             System.out.println();
@@ -34,6 +38,7 @@ public class DiceDuel {
             typePrint("1 to attack");
             System.out.println();
 
+            clearInput();
             int choice = scanner.nextInt();
             System.out.println();
 
@@ -91,7 +96,7 @@ public class DiceDuel {
 
         if (playerHP > 0) {
             typePrint(GOLD + "Victory!" + RESET);
-            typePrint("You slay the Goblin.");
+            typePrint("You have slain the Goblin.");
         }
 
         else {
@@ -116,6 +121,12 @@ public class DiceDuel {
     static void clearScreen() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
+    }
+
+    static void clearInput() throws java.io.IOException {
+        while (System.in.available() > 0) {
+            System.in.read();
+        }
     }
 
  }
