@@ -2,7 +2,17 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class DiceDuel {
-    static void main() throws InterruptedException {
+
+    static final String RESET = "\u001B[0m"; //reset colour
+    static final String RED = "\u001B[38;5;196m"; //red for damage to player
+    static final String PINK = "\u001B[38;5;213m"; //pink for player health
+    static final String CAMO_GREEN = "\u001B[38;5;107m"; //camo for goblin health
+    static final String DARK_GREEN = "\u001B[38;5;28m"; //dark green for damage to goblin
+    static final String GOLD = "\u001B[38;5;220m";     // gold for victory message
+    static final String DARK_RED = "\u001B[38;5;124m"; //dark red for defeat message
+    static final String ORANGE = "\u001B[38;5;208m"; //orange for miss
+
+    public static void main(String[] args) throws InterruptedException {
 
         Scanner scanner = new Scanner(System.in);
         Random random = new Random();
@@ -14,9 +24,9 @@ public class DiceDuel {
             clearScreen();
 
             System.out.println();
-            typePrint("Your HP: " + playerHP);
+            typePrint("Your HP: " + PINK + playerHP + RESET);
             Thread.sleep(100);
-            typePrint("Goblin HP: " + goblinHP);
+            typePrint("Goblin HP: " + CAMO_GREEN + goblinHP + RESET);
 
             Thread.sleep(400);
             System.out.println();
@@ -35,23 +45,23 @@ public class DiceDuel {
                     goblinHP = goblinHP - damage;
                     typePrint("You attack and... ");
                     Thread.sleep(1000);
-                    typePrint("dealt " + damage + " damage!");
+                    typePrint("dealt " + DARK_GREEN + damage + " damage!" + RESET);
                     System.out.println();
                 }
 
                 else if (roll < 85) { //20% chance to miss
                     typePrint("You attack and... "); //missed attack
                     Thread.sleep(1000);
-                    typePrint("missed!");
+                    typePrint(ORANGE + "missed!" + RESET);
                     System.out.println();
                 }
 
                 else {
                     int damage = random.nextInt(14) + 1; //15% chance to miss and goblin counter
                     playerHP = playerHP - damage;
-                    typePrint("You throw yourself at the Goblin and miss...");
+                    typePrint("You throw yourself at the Goblin and " + ORANGE + "miss..." + RESET);
                     Thread.sleep(750);
-                    typePrint("and the goblin lunges at you! You took " + damage + " damage!");
+                    typePrint("and the goblin lunges at you! You took " + RED + damage + " damage!" + RESET);
                     System.out.println();
                 }
                     Thread.sleep(1500);
@@ -63,7 +73,7 @@ public class DiceDuel {
                 if (goblinRoll < 70) {//70% chance for the goblin to attack
                     int goblinDamage = random.nextInt(9) + 1;
                     playerHP = playerHP - goblinDamage;
-                    typePrint("The goblin charges at you, you took " + goblinDamage + " damage!");
+                    typePrint("The goblin charges at you, you took " + RED + goblinDamage + " damage!" + RESET);
                     Thread.sleep(1000);
                     System.out.println();
                 }
@@ -71,23 +81,23 @@ public class DiceDuel {
                 else {//30% chance the goblin misses
                     typePrint("The goblin lunges at you...");
                     Thread.sleep(1000);
-                    typePrint("and it misses!");
+                    typePrint("and it " + ORANGE + "misses!" + RESET);
                     System.out.println();
                 }
 
             }
-
+        Thread.sleep(3000); //pause before next turn
         }
 
         if (playerHP > 0) {
-            typePrint("Victory!");
+            typePrint(GOLD + "Victory!" + RESET);
             typePrint("You slay the Goblin.");
         }
 
         else {
             typePrint("You fall to your knees, the goblin raising its dagger once more.");
             Thread.sleep(1000);
-            typePrint("You have been defeated.");
+            typePrint(DARK_RED + "You have been defeated." + RESET);
         }
 
     }
