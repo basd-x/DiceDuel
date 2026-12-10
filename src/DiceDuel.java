@@ -28,9 +28,9 @@ public class DiceDuel {
             clearScreen();
 
             System.out.println();
-            typePrint(playerName + "'s HP: " + PINK + playerHP + RESET);
+            typePrint(PINK + playerName + RESET + "'s HP: " + PINK + playerHP + RESET);
             Thread.sleep(100);
-            typePrint("Goblin's HP: " + CAMO_GREEN + goblinHP + RESET);
+            typePrint(CAMO_GREEN + "Goblin" + RESET + "'s HP: " + CAMO_GREEN + goblinHP + RESET);
 
             Thread.sleep(400);
             System.out.println();
